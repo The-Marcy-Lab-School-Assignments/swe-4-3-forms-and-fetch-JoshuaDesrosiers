@@ -9,6 +9,7 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
   .then((response) => {
     if (!response.ok) throw Error(`Fetch failed.`);
     const readingPromise = response.json();
+    return readingPromise // fix
   })
   .then((data) => {
     console.log(data); // undefined!
@@ -16,8 +17,7 @@ fetch('https://pokeapi.co/api/v2/pokemon/pikachu')
   .catch((error) => console.error(error.message));
 ```
 
-**Your Answer:**
-
+the way `.then` works is it proceses our promisesas we return them, if a promise is not returned then .then does nothing the mistake was we didnt return our readingPromise and so it didnt get read.
 
 ## Question 2: Development Servers and CORS
 
@@ -25,6 +25,7 @@ A student opens their `index.html` file directly in the browser (using the `file
 
 **Your Answer:**
 
+When you open a file directly with `file://`, the browser blocks both `<script type="module">` and `fetch()` because of CORS security restrictions. The browser treats local file access as a potentially unsafe cross-origin request. They should use a local development server to serve the files over `http://localhost` instead.
 
 ## Question 3: The `fetch` Response Object
 
@@ -37,6 +38,7 @@ const data = await response.json();
 
 **Your Answer:**
 
+because the response may not be ok. Response.ok allows for us to know if the response did what it was supposed to do before we try and move on with any other tasks that need to be complete
 
 
 ## Question 4: Async/Await Conversion
@@ -44,24 +46,29 @@ const data = await response.json();
 Rewrite the following `.then()`-based code using `async`/`await` with `try`/`catch`:
 
 ```js
-const getJoke = () => {
-  return fetch('https://v2.jokeapi.dev/joke/Programming?type=twopart')
-    .then((response) => {
-      if (!response.ok) throw Error(`Fetch failed. ${response.status}`);
-      return response.json();
-    })
-    .then((data) => {
-      return { data, error: null };
-    })
-    .catch((error) => {
-      return { data: null, error };
-    });
+const getJoke = async () => {
+  const response = await fetch('https://v2.jokeapi.dev/joke/Programming?type=twopart')
+    if (!response.ok) return ({ data: null, error:`Fetch failed. ${response.status}`})
+    const data = await response.json();
+    return { data, error: null };
 };
 ```
 
+
 **Your Answer:**
 
-
+```js
+const getJoke = async () => {
+  try {
+    const response = await fetch('https://v2.jokeapi.dev/joke/Programming?type=twopart');
+    if (!response.ok) return { data: null, error: `Fetch failed. ${response.status}` };
+    const data = await response.json();
+    return { data, error: null };
+  } catch (error) {
+    return { data: null, error: error.message };
+  }
+};
+```
 
 ## Question 5: `event.preventDefault()` and Form Handling
 
@@ -78,7 +85,7 @@ What is wrong? What happens when they click submit, and how do they fix it?
 
 **Your Answer:**
 
-
+The handler is missing `event.preventDefault()`. When the user clicks submit, the browser's default behavior kicks in and reloads the page, remounting the DOM before the output can display. The solution is to add `event.preventDefault()` as the first line inside the handler to stop that default form submission.
 
 ## Question 6: Putting It All Together
 
@@ -97,3 +104,4 @@ The steps below describe how to build a form that fetches Pokemon data from `htt
 
 **Your Answer:**
 
+J, E, B, G, H, C, A, D, I, F

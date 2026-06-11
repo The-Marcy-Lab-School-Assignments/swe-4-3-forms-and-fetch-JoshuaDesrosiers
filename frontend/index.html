@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gotta catch em all</title>
+</head>
+<body>
+    <h1>Pokemon!</h1>
+    <p id="err"></p>
+    <p id="succ"></p>
+    <form id="capture-form" action="https://formspree.io/f/xdalkkql" method="POST">
+        <h2>Poke Experience</h2>
+        <p>use this form to record your thoughts about a Pokemon!</p>
+        <div>
+            <label for="name">PokeName:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div>
+            <label for="type">PokeType:</label>
+            <input type="text" id="type" name="type" required>
+        </div>
+        <div>
+            <label for="isFavorite">Favorite:</label>
+            <input type="checkbox" id="favorite" name="favorite">
+        </div>
+        <button type="submit">Record Experience!</button>
+    </form>
+   
+    <button id="new">Find new pokemon</button>
+    <ul id="poke-ul"></ul>
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>
